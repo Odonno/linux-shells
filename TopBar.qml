@@ -51,7 +51,7 @@ PanelWindow {
         anchors.fill: parent
         hoverEnabled: true
         onClicked: {
-          Quickshell.execDetached(["omarchy-menu"])
+          Quickshell.execDetached(Commands.menu)
         }
 
         onPressed: icon.opacity = 0.6
@@ -101,7 +101,7 @@ PanelWindow {
             anchors.fill: parent
             hoverEnabled: true
             onClicked: {
-              Quickshell.execDetached(["omarchy-launch-bluetooth"])
+              Quickshell.execDetached(Commands.bluetooth)
             }
 
             onPressed: bluetoothText.opacity = 0.6
@@ -127,7 +127,7 @@ PanelWindow {
             anchors.fill: parent
             hoverEnabled: true
             onClicked: {
-              Quickshell.execDetached(["omarchy-launch-wifi"])
+              Quickshell.execDetached(Commands.wifi)
             }
 
             onPressed: networkText.opacity = 0.6
@@ -153,7 +153,7 @@ PanelWindow {
             anchors.fill: parent
             hoverEnabled: true
             onClicked: {
-              Quickshell.execDetached(["omarchy-launch-or-focus-tui", "wiremix"])
+              Quickshell.execDetached(Commands.sound)
             }
 
             onPressed: volumeText.opacity = 0.6
@@ -219,7 +219,7 @@ PanelWindow {
         anchors.fill: parent
         hoverEnabled: true
         onClicked: {
-          Quickshell.execDetached(["omarchy-launch-or-focus-tui", "btop"])
+          Quickshell.execDetached(Commands.metrics)
         }
 
         onPressed: cpuText.opacity = 0.6
@@ -276,7 +276,7 @@ PanelWindow {
         anchors.fill: parent
         hoverEnabled: true
         onClicked: {
-          Quickshell.execDetached(["omarchy-launch-or-focus-tui", "btop"])
+          Quickshell.execDetached(Commands.metrics)
         }
 
         onPressed: gpuText.opacity = 0.6
@@ -326,7 +326,7 @@ PanelWindow {
         anchors.fill: parent
         hoverEnabled: true
         onClicked: {
-          Quickshell.execDetached(["omarchy-launch-or-focus-tui", "btop"])
+          Quickshell.execDetached(Commands.metrics)
         }
 
         onPressed: memoryText.opacity = 0.6
@@ -396,7 +396,7 @@ PanelWindow {
         acceptedButtons: Qt.RightButton
 
         onClicked: {
-          Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation", "omarchy-tz-select"])
+          Quickshell.execDetached(Commands.timeSelect)
         }
       }
     }
@@ -420,7 +420,7 @@ PanelWindow {
         anchors.fill: parent
         hoverEnabled: true
         onClicked: {
-          Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation", "omarchy-update"])
+          Quickshell.execDetached(Commands.update)
         }
 
         onPressed: updateAvailableText.opacity = 0.6

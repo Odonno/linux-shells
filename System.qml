@@ -12,7 +12,7 @@ Singleton {
 
   Process {
 		id: updatesProc
-		command: ["omarchy-update-available"]
+		command: Commands.checkUpdates
 		onExited: function (exitCode) {
 			updatesAvailable = exitCode === 0
 		}
