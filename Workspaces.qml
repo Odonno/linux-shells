@@ -123,7 +123,8 @@ Rectangle {
 
         MouseArea {
           anchors.fill: parent
-          onClicked: Hyprland.dispatch("workspace " + (index + 1))
+          // Hyprland 0.55+ (Lua config): the dispatch request is a Lua expression
+          onClicked: Hyprland.dispatch('hl.dsp.focus({ workspace = "' + (index + 1) + '" })')
         }
       }
     }
