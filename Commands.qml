@@ -4,21 +4,14 @@ import Quickshell
 import QtQuick
 
 Singleton {
-  property string osName: "omarchy"
+  property string osName: "cachyos"
 
   Loader {
     id: loader
-    source: {
-      switch (osName) {
-        case "omarchy":
-          return "Commands.omarchy.qml"
-        default:
-          return "Commands.omarchy.qml" // no default?
-      }
-    }
+    source: `Commands.${osName}.qml`
   }
 
-  readonly property var menu: loader.item?.bluetooth ?? []
+  readonly property var menu: loader.item?.menu ?? []
   readonly property var bluetooth: loader.item?.bluetooth ?? []
   readonly property var wifi: loader.item?.wifi ?? []
   readonly property var sound: loader.item?.sound ?? []
