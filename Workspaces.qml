@@ -53,7 +53,7 @@ Rectangle {
   }
 
   readonly property list<string> webAppNames: ["Discord", "YouTube", "GitHub"]
-  property Rectangle focusedItem: undefined
+  property Rectangle focusedItem: null
 
   RowLayout {
     id: workspacesRow
@@ -76,10 +76,6 @@ Rectangle {
         property var appId: topLevel?.wayland?.appId
         property var iconName: getIconName(appId)
         property string appIcon: {
-          if (appId === "dev.zed.Zed") {
-            return "/usr/share/icons/zed.png" // custom fix for Zed app
-          }
-          
           const possibleWebAppName = 
             webAppNames
             .filter(n => appTitle?.includes(n) || appId?.startsWith(`brave-${n.toLowerCase()}.com`))

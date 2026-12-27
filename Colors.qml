@@ -7,7 +7,7 @@ Singleton {
 		return a + (b - a) * level;
 	}
 
-	function hexToRgb(hexa: Color) {
+	function hexToRgb(hexa: string): var {
 		let hexaValue = hexa.replace('#', '');
 		if (hexaValue.length === 3) {
 			hexaValue = hexaValue.split('').map(c => c + c).join('');
@@ -30,7 +30,7 @@ Singleton {
 		);
 	}
 
-	function lerpColor(fromHexa: Color, toHexa: Color, t: real): Color {
+	function lerpColor(fromHexa: string, toHexa: string, t: real): string {
 		const level = Math.min(1, Math.max(0, t));
 		const c1 = hexToRgb(fromHexa);
 		const c2 = hexToRgb(toHexa);
