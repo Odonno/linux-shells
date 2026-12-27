@@ -21,7 +21,9 @@ Singleton {
     command: ["hyprctl", "getoption", "general:col.active_border"]
     stdout: StdioCollector {
       onStreamFinished: {
-        primaryColor = "#" + this.text.replace("custom type:", "").trim().split(/\s+/)[0]
+        // Hyprland 0.55+: "gradient data: ee33ccff ee00ff99 45deg"; older: "custom type: ee33ccff". Hex is #AARRGGBB.
+        const m = this.text.match(/(?:gradient data|custom type):\s+([0-9a-f]{8})/)
+        if (m) primaryColor = "#" + m[1]
       }
     }
     Component.onCompleted: running = true
