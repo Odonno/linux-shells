@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "quickshell-skill": {
+      "commit": "d3b231ca358e045df79cab560f41660772fb32be",
+      "computedHash": "e640074d1429742d41516e502d1b3ad3c112a0c86e08fd4fddfe39ca816fe6d6",
+      "skillPath": "SKILL.md",
+      "source": "dabstractor/quickshell-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
