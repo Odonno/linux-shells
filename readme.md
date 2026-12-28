@@ -23,6 +23,7 @@ A minimalistic top bar with the following features:
 * an Hyprland workspace view (with icon for each workspace when possible)
 * utility links (bluetooth, network, volume)
 * system metrics (CPU, GPU, RAM)
+* AI quotas for the Z.ai GLM coding plan (radial 5-hour and weekly gauges; hover for used/resets details)
 * current weather
 * current time
 * a button displayed when system updates are available

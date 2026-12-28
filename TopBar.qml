@@ -64,6 +64,8 @@ PanelWindow {
 
     Item { Layout.fillWidth: true }
 
+    QuotasWidget {}
+
     Rectangle {
       color: Theme.backgroundColor
       radius: Theme.radius
