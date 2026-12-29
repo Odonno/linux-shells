@@ -24,6 +24,7 @@ A minimalistic top bar with the following features:
 * utility links (bluetooth, network, volume)
 * system metrics (CPU, GPU, RAM)
 * AI quotas for the Z.ai GLM coding plan (radial 5-hour and weekly gauges; hover for used/resets details)
+* Herdr agents: pills counting the coding agents running in herdr-core terminals per status (idle / done / needs you / working), shown only while there are any; hover for the list (address, project, time in that state), click a row to show that agent in Herdr or the pill to raise its window
 * Apple Music (Sidra) player: title and previous/play/next in the bar; hover (or click to pin) for artwork, artist, album, seek bar, shuffle/repeat and volume, tinted by the cover's dominant color; launches the player when it is not running (configured in `Settings.qml`)
 * current weather
 * current time

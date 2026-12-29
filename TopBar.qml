@@ -67,6 +67,7 @@ PanelWindow {
     MusicWidget {}
 
     QuotasWidget {}
+    AgentsWidget {}
 
     Rectangle {
       color: Theme.backgroundColor
