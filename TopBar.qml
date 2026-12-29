@@ -64,6 +64,8 @@ PanelWindow {
 
     Item { Layout.fillWidth: true }
 
+    MusicWidget {}
+
     QuotasWidget {}
 
     Rectangle {

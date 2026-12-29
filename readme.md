@@ -24,6 +24,7 @@ A minimalistic top bar with the following features:
 * utility links (bluetooth, network, volume)
 * system metrics (CPU, GPU, RAM)
 * AI quotas for the Z.ai GLM coding plan (radial 5-hour and weekly gauges; hover for used/resets details)
+* Apple Music (Sidra) player: title and previous/play/next in the bar; hover (or click to pin) for artwork, artist, album, seek bar, shuffle/repeat and volume, tinted by the cover's dominant color; launches the player when it is not running (configured in `Settings.qml`)
 * current weather
 * current time
 * a button displayed when system updates are available
