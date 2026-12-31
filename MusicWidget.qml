@@ -20,13 +20,13 @@ Rectangle {
 
   readonly property bool hasTrack: !!player && player.trackTitle !== ""
 
-  // local artwork file behind the current track ("" when there is none)
+  // artwork behind the current track: a local file, or the http(s) address apple-music-rust serves ("" when none)
   readonly property string artPath: {
     const url = player ? player.trackArtUrl : ""
-    return url.startsWith("file://") ? decodeURIComponent(url.slice(7)) : ""
+    return url.startsWith("file://") ? decodeURIComponent(url.slice(7)) : url
   }
 
-  // extractor output per artwork path: "#rrggbb", "" for greyscale covers, undefined until extracted
+  // extractor output per artwork path or URL: "#rrggbb", "" for greyscale covers, undefined until extracted
   property var artColors: ({})
 
   // greyscale covers fall back to the theme accent, unknown ones to the bar color
@@ -45,9 +45,10 @@ Rectangle {
 
   // Pillow: most frequent saturated bucket of an 8-color quantization; "-" when the cover is greyscale
   readonly property string colorScript: `
-import sys, colorsys
+import sys, colorsys, urllib.request
 from PIL import Image
-im = Image.open(sys.argv[1]).convert("RGB").resize((64, 64))
+src = sys.argv[1]
+im = Image.open(urllib.request.urlopen(src) if src.startswith("http") else src).convert("RGB").resize((64, 64))
 q = im.quantize(colors=8)
 pal = q.getpalette()
 best, score = None, -1
@@ -61,7 +62,7 @@ for n, i in sorted(q.getcolors(), reverse=True):
 print(sys.argv[1], "-" if best is None else "#%02x%02x%02x" % best)
 `
 
-  // Sidra reports the position only on seeks and track starts (MPRIS Seeked), so between reports
+  // quickshell refreshes player.position only on events (seeks, property changes), so in between
   // it is advanced by the wall clock: right however long the card stayed hidden, and drift-free
   property real anchorPosition: 0
   property real anchorTime: 0
@@ -340,6 +341,7 @@ print(sys.argv[1], "-" if best is None else "#%02x%02x%02x" % best)
             Button {
               implicitHeight: 22
               glyphSize: 14
+              visible: root.player && root.player.shuffleSupported
               glyph: "\uf074"
               active: root.player && root.player.canControl && root.player.shuffleSupported
               on: root.player && root.player.shuffle
@@ -351,6 +353,7 @@ print(sys.argv[1], "-" if best is None else "#%02x%02x%02x" % best)
             Button {
               implicitHeight: 22
               glyphSize: 14
+              visible: root.player && root.player.loopSupported
               // off / repeat all / repeat one
               glyph: root.player && root.player.loopState === MprisLoopState.Track ? "\uf365" : "\uf363"
               active: root.player && root.player.canControl && root.player.loopSupported
@@ -420,17 +423,10 @@ print(sys.argv[1], "-" if best is None else "#%02x%02x%02x" % best)
     onTriggered: root.trackPosition = root.livePosition()
   }
 
-  // quickshell re-queries Position after every event and Sidra's getter is briefly wrong then,
-  // while the last report of the burst is right: anchor on that one (own seeks anchor at once)
-  Timer {
-    id: syncTimer
-    interval: 500
-    onTriggered: if (root.player) root.anchor(root.player.position)
-  }
-
   Connections {
     target: root.player
-    function onPositionChanged() { syncTimer.restart() } // a seek, or a track start at 0
+    // a seek, or a track start at 0: the reported position is fresh here (own seeks anchor at once)
+    function onPositionChanged() { root.anchor(root.player.position) }
     function onTrackChanged() { root.anchor(0) }
     // pausing freezes the live value; resuming must not count the pause
     function onIsPlayingChanged() { root.anchor(root.player.isPlaying ? root.trackPosition : root.livePosition()) }
@@ -455,9 +451,11 @@ print(sys.argv[1], "-" if best is None else "#%02x%02x%02x" % best)
       colorProc.exec(["python3", "-c", colorScript, artPath])
   }
 
+  // straight to the bus: quickshell caches canRaise, which apple-music-rust only sets while hidden and
+  // never signals, so player.raise() would refuse; the app's own Raise is a no-op when already visible
   function raise() {
-    if (player && player.canRaise)
-      player.raise()
+    if (player)
+      Quickshell.execDetached(["busctl", "--user", "call", Settings.musicPlayer, "/org/mpris/MediaPlayer2", "org.mpris.MediaPlayer2", "Raise"])
   }
 
   function seekTo(sec) {
@@ -477,8 +475,9 @@ print(sys.argv[1], "-" if best is None else "#%02x%02x%02x" % best)
     trackPosition = pos
   }
 
+  // at the song's speed: Rate is apple-music-rust's sped-up / slowed setting
   function livePosition() {
-    return anchorPosition + (Date.now() - anchorTime) / 1000
+    return anchorPosition + (Date.now() - anchorTime) / 1000 * (player ? player.rate : 1)
   }
 
   function toggleMute() {
